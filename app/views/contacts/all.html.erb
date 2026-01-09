@@ -1,0 +1,46 @@
+<% content_for :title, "All Contacts" %>
+<h1>All Contacts</h1>
+
+<!--<div id="contacts">
+    <% @contacts.each do |contact| %>
+    <strong> Name:</strong> <%= contact.f_name + " " + contact.l_name %><br>
+    <strong> Phoone:</strong>
+    <ul>
+        <% contact.infos.each do |info| %>
+        <li><%= info.phone_number || "no phone number" %></li>
+        <%end %>
+    </ul>
+    <strong> Email:</strong>
+    <ul>
+        <% contact.infos.each do |info| %>
+        <li><%= info.email || "no email" %></li>
+        <%end %>
+    </ul>
+    <p>
+        <%= link_to "Show this contact", contact %>
+    </p>
+    <% end %>
+    -->
+<%= @contacts.each do |contact| %>
+<h1><%= contact.f_name %> <%= contact.l_name %></h1>
+
+<h2>Phones & Emails</h2>
+<ul>
+    <% contact.infos.each do |info| %>
+    <li><strong>Phone:</strong> <%= info.phone_number %> | <strong>Email:</strong> <%= info.email %></li>
+    <% end %>
+</ul>
+<h2> Addresses</h2>
+<ul>
+    <% contact.addresses.each do |address| %>
+    <li><strong>Street:</strong> <%= address.street %>, <strong>City:</strong> <%= address.city %>, <strong>State:</strong> <%= address.state %>, <strong>Country:</strong> <%= address.country %></li>
+    <% end %>
+</ul>
+<h2> QR Code</h2>
+<%= raw contact.qr_svg %>
+<div>
+
+</div>
+<hr>
+<% end %>
+</div>

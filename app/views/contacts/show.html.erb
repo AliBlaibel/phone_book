@@ -1,0 +1,26 @@
+<p style="color: green"><%= notice %></p>
+
+<%
+=begin%>
+<%= render @contact %>
+<%
+=end%>
+
+<h1><%= @contact.f_name %> <%= @contact.l_name %></h1>
+<h2>Phones & Emails</h2>
+<ul>
+    <% @contact.infos.each do |info| %>
+    <li><strong>Phone:</strong> <%= info.phone_number %> | <strong>Email:</strong> <%= info.email %></li>
+    <% end %>
+</ul>
+<h2> QR Code</h2>
+<div>
+    <%= raw @qr_svg %>
+</div>
+
+<div>
+    <%= link_to "Edit this contact", edit_contact_path(@contact) %> |
+    <%= link_to "Back to contacts", contacts_path %>
+
+    <%= button_to "Destroy this contact", @contact, method: :delete %>
+</div>

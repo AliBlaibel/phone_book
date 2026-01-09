@@ -1,0 +1,89 @@
+<%= form_with(model: contact) do |form| %>
+<% if contact.errors.any? %>
+<div style="color: red">
+    <h2><%= pluralize(contact.errors.count, "error") %> prohibited this contact from being saved:</h2>
+
+    <ul>
+        <% contact.errors.each do |error| %>
+        <li><%= error.full_message %></li>
+        <% end %>
+    </ul>
+</div>
+<% end %>
+<h2> Contact</h2>
+<div>
+    <%= form.label "First Name", style: "display: block" %>
+    <%= form.text_field :f_name %>
+</div>
+
+<div>
+    <%= form.label "Last Name", style: "display: block" %>
+    <%= form.text_field :l_name %>
+</div>
+
+<div>
+    <%= form.label "Image", style: "display: block" %>
+    <%= form.textarea :image %>
+</div>
+
+<div>
+    <%= form.label "QR", style: "display: block" %>
+    <%= form.textarea :QR %>
+</div>
+<hr>
+<h2> Contact Info</h2>
+<%= form.fields_for :infos do |info_fields| %>
+<div>
+    <%= info_fields.label :phone_number, style: "display: block" %>
+    <%= info_fields.text_field :phone_number %>
+</div>
+<div>
+    <%= info_fields.label :email, style: "display: block" %>
+    <%= info_fields.text_field :email %>
+</div>
+
+<div>
+    <%= info_fields.check_box :_destroy %>
+    <%= info_fields.label :_destroy, "Remove this info" %>
+</div>
+<% end %>
+<hr>
+<h2> Addresses</h2>
+<%= form.fields_for :addresses do |address_fields| %>
+
+<div>
+    <%= address_fields.label :street, style: "display: block" %>
+    <%= address_fields.text_field :street %>
+</div>
+
+<div>
+    <%= address_fields.label :city, style: "display: block" %>
+    <%= address_fields.text_field :city %>
+</div>
+
+<div>
+    <%= address_fields.label :state, style: "display: block" %>
+    <%= address_fields.select :state, ["Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware", "Florida", "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan", "Minnesota", "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire", "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota", "Ohio", "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island", "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming"], { include_blank: "Select State" } %>
+</div>
+
+<div>
+    <%= address_fields.label :zip_code, style: "display: block" %>
+    <%= address_fields.text_field :zip_code %>
+</div>
+
+<div>
+    <%= address_fields.label :country, style: "display: block" %>
+    <%= address_fields.select :country, options_for_select(ApplicationHelper::COUNTRIES), { include_blank: "Select Country" } %>
+</div>
+
+<div>
+    <%= address_fields.check_box :_destroy %>
+    <%= address_fields.label :_destroy, "Remove this address" %>
+</div>
+<% end %>
+<hr>
+
+<div>
+    <%= form.submit %>
+</div>
+<% end %>
